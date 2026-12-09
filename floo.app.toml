@@ -1,0 +1,27 @@
+[app]
+name = "perceptron-edge-cache"
+
+[[routes]]
+path = "/"
+access = "public"
+service = "web"
+
+[services.web]
+type = "web"
+path = "."
+port = 3000
+dev_command = "npm start"
+min_instances = 0
+
+[[edge.cache]]
+path = "/papers/*"
+ttl = 60
+stale_while_revalidate = 86400
+
+[[edge.cache]]
+path = "/feed.xml"
+ttl = 300
+
+[[edge.cache]]
+path = "/short"
+ttl = 5
